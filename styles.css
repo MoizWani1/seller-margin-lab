@@ -24,3 +24,9 @@ main{width:min(1320px,calc(100% - 48px));margin:auto}.intro{display:flex;justify
 @media(max-width:350px){.intro h1{font-size:39px}.summary-main strong{font-size:34px}.summary-cell b{font-size:17px}.output-header{align-items:start}.summary-main .eyebrow{font-size:8px}.pill{font-size:8px}.fields,.row{grid-template-columns:1fr}.panel-head{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body,main{background:white;color:black}.top,.quiet,.primary,.margin-ui-arrow,form,.action,footer,.notes,.intro-note{display:none!important}.workspace,.output-panel{display:block}.input-panel{display:none}main{width:100%}.summary-main,.summary-cell,.ledger,.targets,.saved{background:#fff;color:#000;border:1px solid #888;margin:6px 0}.summary-main *,.summary-cell *,.ledger *,.targets *,.saved *{color:#000!important}}
+
+/* Mobile form ergonomics: avoid forced text-input zoom and preserve context. */
+@media (max-width: 767px) {
+  html { scroll-padding-block: 64px 20px; }
+  input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]), textarea, select { font-size: 16px !important; scroll-margin-block: 12px; }
+}
