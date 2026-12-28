@@ -44,3 +44,7 @@ Node's built-in test runner checks expected-cost calculation, exact price target
 ## Interface preview
 
 ![Desktop application preview](screenshots/desktop.png)
+
+## Interface credits
+
+The updated finance-terminal interface uses two scoped and adapted MIT-licensed Uiverse.io button components. See [Third-party notices](THIRD_PARTY_NOTICES.md) for exact element and upstream source links, author copyright and license.

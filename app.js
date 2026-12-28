@@ -17,15 +17,15 @@ function render(){
  try{
  currentInput=parse();current=calculate(currentInput);$('error').textContent='';
  const r=current; for(const k of ['net','periodNet','revenue','consumedCost','fulfillment','commission','overheadShare','priceFloor','priceTarget'])$(k).textContent=readable(r[k]);
+ $('netLedger').textContent=readable(Math.max(0,r.net));
  $('breakEvenOrders').textContent=r.breakEvenOrders===null?'Not achievable':r.breakEvenOrders.toLocaleString('en-US');
  $('margin').textContent=r.margin===null?'No retained revenue':(r.margin*100).toFixed(1)+'% expected net margin';
- $('status').textContent=r.net>=0?'PROFITABLE':'LOSS EXPECTED';$('status').style.background=r.net>=0?'#9acdb9':'#ffb198';
- $('net').style.color=r.net>=0?'#f8f4e8':'#ffb198';
+ $('status').textContent=r.net>=0?'PROFITABLE':'LOSS EXPECTED';$('net').closest('.summary-main').dataset.state=r.net>=0?'profit':'loss';
  const components=[[r.consumedCost,'cost'],[r.fulfillment,'shipping'],[r.commission,'commission'],[r.overheadShare,'overhead'],[Math.max(0,r.net),'profit']];
  const total=components.reduce((s,[v])=>s+v,0);
  $('bar').replaceChildren(...components.map(([v,c])=>{const span=document.createElement('span');span.className=c;span.style.width=(total?100*v/total:0)+'%';return span;}));
  $('applyTarget').disabled=r.priceTarget===null||r.priceTarget<=0||r.priceTarget>1e9;
- }catch(e){current=null;currentInput=null;$('error').textContent=e.message;for(const id of ['net','periodNet','revenue','consumedCost','fulfillment','commission','overheadShare','priceFloor','priceTarget','breakEvenOrders','margin'])$(id).textContent='—';$('status').textContent='CHECK INPUTS';$('status').style.background='#efb650';$('applyTarget').disabled=true;$('bar').replaceChildren();}
+ }catch(e){current=null;currentInput=null;$('error').textContent=e.message;for(const id of ['net','periodNet','revenue','consumedCost','fulfillment','commission','overheadShare','priceFloor','priceTarget','breakEvenOrders','margin','netLedger'])$(id).textContent='—';$('status').textContent='CHECK INPUTS';$('net').closest('.summary-main').dataset.state='invalid';$('applyTarget').disabled=true;$('bar').replaceChildren();}
 }
 function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(scenarios));return true}catch{$('saveStatus').textContent='Storage unavailable. Your scenarios remain only until reload; export CSV now.';return false}}
 function renderList(){const el=$('list');el.replaceChildren();
